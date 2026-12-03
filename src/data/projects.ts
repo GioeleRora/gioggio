@@ -73,7 +73,7 @@ export const projectsData: ProjectItem[] = [
     slug: "tapout-alarm",
     title: "⚡ TapOut – Commercial-Grade Unstoppable Alarm & Physical App Blocker",
     summary:
-      "Commercial-grade native Android app built with Kotlin and Jetpack Compose featuring hardware-enforced volume lock, NFC tag physical disarm, on-device ML Kit pose detection, and accessibility-based focus app blocker.",
+      "Commercial-grade native Android alarm (public beta) with hardware-enforced volume lock, physical disarm via a 3D-printed NFC TapOut Key, on-device ML Kit Dance Mission, and an accessibility-based focus app blocker.",
     fullDescription:
       "TapOut is an advanced native Android application designed to definitively eradicate chronic snooze and morning smartphone distraction. Combining an unkillable, high-priority alarm engine with physical disarming mechanics, TapOut requires users to physically tap an NFC transponder placed across the room or complete an active dance mission analyzed 100% in volatile RAM via Google ML Kit Pose Detection. It further integrates a zero-overhead physical app blocker leveraging AccessibilityService window monitoring, alongside comprehensive Room v5 persistence tracking wake-up streaks and focus hours.",
     category: "mobile-app",
@@ -81,47 +81,125 @@ export const projectsData: ProjectItem[] = [
     featured: true,
     order: 2,
     thumbnailUrl: "/projects/tapout-banner.png",
+    liveUrl: "https://tapout-alarm.vercel.app",
+    liveLabel: "Official Website",
+    officialSite: {
+      url: "https://tapout-alarm.vercel.app",
+      label: "tapout-alarm.vercel.app",
+      tagline: "The alarm you can't ignore.",
+      intro:
+        "No snooze. To turn it off you have to get up and tap your TapOut Key (an NFC tag), or complete the Dance Mission. Software that can't be stopped, hardware that's 3D-printed.",
+      statusBadges: [
+        "Android · Beta",
+        "Android 8.0 – 15",
+        "Free Base plan",
+        "Volume locked at 100%",
+        "100% Offline · Zero cloud",
+      ],
+      download: {
+        label: "Download the Android Beta",
+        url: "https://appdistribution.firebase.google.com/testerapps",
+        note: "Open the link from your Android phone, install the APK in one tap, then pair a tag or try the Dance Mission.",
+      },
+      pillars: [
+        {
+          title: "The Alarm",
+          subtitle: "Rings at 100%. Zero snooze.",
+          description:
+            "Fires above the lock screen, even in Do Not Disturb or Airplane Mode, and can only be silenced physically.",
+          points: [
+            "Volume locked by AudioGuard",
+            "Unlock only via NFC or Dance Mission",
+            "Use your favourite music as ringtone",
+          ],
+          imageUrl: "/projects/tapout/05_alarm_active_nfc.jpg",
+        },
+        {
+          title: "TapOut Key",
+          subtitle: "Get up. Tap. Done.",
+          description:
+            "Place it in the bathroom or kitchen: to silence the alarm you really have to leave your bed.",
+          points: [
+            "Iconic design with the TapOut lightning bolt",
+            "Passive NFC chip, zero batteries",
+            "Multi-Tag support in the VIP plan",
+          ],
+          imageUrl: "/projects/tapout/key-front.jpg",
+        },
+        {
+          title: "3D Printing",
+          subtitle: "Printed layer by layer.",
+          description:
+            "Made on our Bambu Lab A1 mini in matte black and pastel pink.",
+          points: [
+            "Precision two-colour print",
+            "Compact and sturdy",
+            "Handcrafted on demand",
+          ],
+          imageUrl: "/projects/tapout/printer-bambu-a1-mini.jpg",
+        },
+      ],
+      comparison: {
+        without: [
+          "Hit snooze 4 times in your sleep",
+          "Lower the volume with the side buttons",
+          "40 minutes of scrolling right after waking up",
+        ],
+        withApp: [
+          "You get up right away: no snooze",
+          "Volume at 100% until the NFC tap",
+          "Distracting apps blocked until you decide otherwise",
+        ],
+      },
+      privacy: {
+        headline: "100% on your phone. Zero cloud.",
+        points: [
+          {
+            title: "No photos saved",
+            description: "Camera frames stay in RAM for a few milliseconds only.",
+          },
+          {
+            title: "Local processing",
+            description: "Alarm, NFC and ML Kit run entirely on the device.",
+          },
+          {
+            title: "Zero trackers",
+            description: "No personal or advertising data ever leaves the phone.",
+          },
+        ],
+      },
+      shop: {
+        title: "Shop coming soon",
+        description:
+          "A Shopify store is about to open so you can order the TapOut Key online with worldwide shipping. It already works today with any standard NFC tag or via Test Mode.",
+      },
+    },
     screenshotAspect: "portrait",
     screenshots: [
       {
-        url: "/projects/tapout/01_dashboard_sveglie.png",
-        title: "Alarms Dashboard & Single-Touch Controls",
-        caption: "Cyber Dark interface in Electric Pink (#FF2A85) featuring quick toggle switches, ringtone selector, and NFC disarm method indicator.",
+        url: "/projects/tapout/01_sveglie.jpg",
+        title: "Alarms",
+        caption: "Alarm list with countdown to the next ring, personal ringtone and NFC unlock badge on each alarm. Bottom navigation switches between Alarms, App Blocker, Statistics and Settings.",
       },
       {
-        url: "/projects/tapout/02_blocco_app.png",
-        title: "Physical App Blocker & Focus Sessions",
-        caption: "Vibrant Purple (#7C4DFF) focus interface with instant 30m/1h/2h lock chips, night focus schedules (23:00 - 07:30), and per-app interception (BurgerKing, Clash Royale).",
+        url: "/projects/tapout/02_app_blocker.jpg",
+        title: "App Blocker",
+        caption: "Instant Focus chips (30m, 1h, 2h), weekly time windows such as the 23:00 – 07:30 night focus, and the list of blocked apps with per-app toggles.",
       },
       {
-        url: "/projects/tapout/03_statistiche_streak.png",
-        title: "Wake-Up Analytics & 7-Day Consecutive Streak",
-        caption: "Amber Gold (#FFAB00) morning performance dashboard showing an active 7-day streak, 16s average response speed, 3h 45m focus time, and custom Canvas daily bar chart.",
+        url: "/projects/tapout/03_statistiche.jpg",
+        title: "Statistics",
+        caption: "Wake-up streak with personal record in the free Base plan; reaction times, focus hours and the 7-day chart are unlocked by the VIP plan.",
       },
       {
-        url: "/projects/tapout/04_impostazioni_nfc.png",
-        title: "Hardware NFC Management & VIP Licensing",
-        caption: "Slate Blue (#38BDF8) systems panel with physical NFC UID hardware registration (UID: 53:84:D8:83:B6:00:01) and active freemium VIP entitlement manager.",
+        url: "/projects/tapout/04_impostazioni.jpg",
+        title: "Settings",
+        caption: "NFC tag management, Base vs VIP plan limits (blockable apps, tags, time windows, statistics) and the guided permissions checklist.",
       },
       {
-        url: "/projects/tapout/05_onboarding_welcome.png",
-        title: "Onboarding Wizard — Welcome & Core Pillars",
-        caption: "First-run setup wizard outlining the three architectural pillars: Unstoppable STREAM_ALARM audio, anti-distraction app blocking, and physical NFC/Dance disarm.",
-      },
-      {
-        url: "/projects/tapout/06_onboarding_permissions.png",
-        title: "Onboarding Wizard — Reliability & OEM Hardening",
-        caption: "Real-time verification for high-priority notifications, exact lockscreen alarms, unrestricted battery optimization, and OnePlus autostart integration.",
-      },
-      {
-        url: "/projects/tapout/07_onboarding_accessibility.png",
-        title: "Google Play Compliant Accessibility Disclosure",
-        caption: "Prominent disclosure dialog for AccessibilityService, informing users that foreground window monitoring is used exclusively for app blocking with zero data logging.",
-      },
-      {
-        url: "/projects/tapout/08_onboarding_methods.png",
-        title: "Onboarding Wizard — Disarm Methods & NFC Pairing",
-        caption: "Configuration of on-device ML Kit Dance Mission camera analysis (100% volatile RAM) and instantaneous NFC transponder hardware registration.",
+        url: "/projects/tapout/05_alarm_active_nfc.jpg",
+        title: "Active Alarm — Tap the NFC Tag",
+        caption: "Full-screen ringing view over the lock screen with live clock and NFC prompt, plus an emergency exit: no snooze button anywhere.",
       },
     ],
     tags: [

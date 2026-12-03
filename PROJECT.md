@@ -121,3 +121,4 @@ Sezioni che hanno bisogno di respiro e non appesantiscono la Home:
 
 
 
+- [x] **Fase 15:** Integrazione dei contenuti del sito ufficiale di TapOut (`https://tapout-alarm.vercel.app`) nella scheda progetto: nuovo campo tipizzato `officialSite` (tagline, badge di stato, download beta Android via Firebase App Distribution, 3 pilastri Sveglia/TapOut Key/Stampa 3D con foto, confronto sveglia normale vs TapOut, sezione Privacy e Shop in arrivo), componente `ProjectOfficialSite`, pulsante `Official Website` (`liveLabel`) in scheda e card, nuovi asset in `/public/projects/tapout/`. Repository GitHub non linkata perche' ancora privata.

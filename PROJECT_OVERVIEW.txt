@@ -257,14 +257,18 @@ per una visione panoramica in 60 secondi, affiancata da sottopagine dedicate:
        tracciamento tempi di reazione ed elaborazione grafici a barre 7 giorni in Compose Canvas.
    - Asset Grafici:
      * `/projects/tapout-banner.png`: Banner composite 16:9 con anteprima reale su device.
-     * `/projects/tapout/01_dashboard_sveglie.png`: Dashboard sveglie in Rosa Elettrico (#FF2A85).
-     * `/projects/tapout/02_blocco_app.png`: Schermata blocco app in Viola Vibrante (#7C4DFF).
-     * `/projects/tapout/03_statistiche_streak.png`: Statistiche, streak 7 giorni e grafico Canvas (#FFAB00).
-     * `/projects/tapout/04_impostazioni_nfc.png`: Gestione hardware Tag NFC (UID) e VIP in Blu Acciaio (#38BDF8).
-     * `/projects/tapout/05_onboarding_welcome.png`: Onboarding Step 1: Benvenuto e 3 pilastri.
-     * `/projects/tapout/06_onboarding_permissions.png`: Onboarding Step 2: Affidabilità e avvio automatico OnePlus.
-     * `/projects/tapout/07_onboarding_accessibility.png`: Onboarding Step 3: Prominent Disclosure Play Store.
-     * `/projects/tapout/08_onboarding_methods.png`: Onboarding Step 4: Sblocco cinetico e registrazione NFC.
+     * `/projects/tapout/01_sveglie.jpg`: Lista sveglie (screenshot ufficiale dal sito).
+     * `/projects/tapout/02_app_blocker.jpg`: App Blocker, focus 30m/1h/2h e fasce orarie.
+     * `/projects/tapout/03_statistiche.jpg`: Statistiche, streak e blocco VIP.
+     * `/projects/tapout/04_impostazioni.jpg`: Tag NFC, piano Base/VIP e permessi.
+     * `/projects/tapout/05_alarm_active_nfc.jpg`: Schermata sveglia attiva con prompt "Avvicina il Tag NFC".
+     * `/projects/tapout/key-front.jpg`, `key-3d-render.jpg`, `printer-bambu-a1-mini.jpg`: foto del TapOut Key stampato in 3D (nero opaco + rosa pastello) e della Bambu Lab A1 mini, dal sito ufficiale.
+   - Sito Ufficiale: https://tapout-alarm.vercel.app (pulsante "Official Website" in card e scheda).
+     I contenuti del sito (tagline, badge Android Beta 8.0-15, piano Base gratuito, download beta Firebase
+     App Distribution, 3 pilastri Sveglia / TapOut Key / Stampa 3D, confronto sveglia normale vs TapOut,
+     privacy 100% offline, shop Shopify in arrivo) sono nel campo tipizzato `officialSite` di
+     `src/data/projects.ts` e renderizzati da `src/components/projects/ProjectOfficialSite.tsx`.
+   - Repository GitHub: privata al momento, quindi NON linkata (aggiungere `repoUrl` quando diventa pubblica).
 
 3. Drone Delivery Simulator – 3D Aerodynamics & Systems Game
    - Slug: `drone-delivery-simulator`

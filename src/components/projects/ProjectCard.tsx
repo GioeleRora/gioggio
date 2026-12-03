@@ -113,9 +113,9 @@ export function ProjectCard({ project, featuredMode = false }: ProjectCardProps)
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1 text-cyan-400 hover:text-cyan-300 transition-colors font-medium"
-              title="Live Demo"
+              title={project.liveLabel ?? "Live Demo"}
             >
-              <span>Live Demo</span>
+              <span>{project.liveLabel ?? "Live Demo"}</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           )}

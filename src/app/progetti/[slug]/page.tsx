@@ -7,6 +7,7 @@ import { GithubIcon } from "@/components/ui/Icons";
 import { projectsData } from "@/data/projects";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { ProjectOfficialSite } from "@/components/projects/ProjectOfficialSite";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -92,7 +93,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         <div className="flex flex-wrap items-center gap-3">
           {project.liveUrl && (
             <Button href={project.liveUrl} external variant="primary" size="md">
-              <span>Open Live Demo</span>
+              <span>{project.liveLabel ?? "Open Live Demo"}</span>
               <ArrowUpRight className="w-4 h-4" />
             </Button>
           )}
@@ -167,6 +168,9 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </div>
         </div>
       )}
+
+      {/* Official website summary (content mirrored from the project's own site) */}
+      {project.officialSite && <ProjectOfficialSite data={project.officialSite} />}
 
       {/* Visual Interface & System Captures if available */}
       {project.screenshots && project.screenshots.length > 0 && (
