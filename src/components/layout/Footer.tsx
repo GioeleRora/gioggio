@@ -23,7 +23,7 @@ export function Footer() {
               </span>
             </div>
             <p className="text-zinc-400 text-sm leading-relaxed">
-              {profileData.headline}
+              {profileData.shortBio}
             </p>
           </div>
 

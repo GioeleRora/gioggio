@@ -108,33 +108,35 @@ export function ProjectOfficialSite({ data }: ProjectOfficialSiteProps) {
       )}
 
       {/* Privacy + Shop */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {data.privacy && (
-          <div className="bento-card rounded-2xl p-5 sm:p-6">
-            <div className="flex items-center gap-2 text-emerald-400 mb-3">
-              <ShieldCheck className="w-5 h-5" />
-              <h3 className="font-mono text-base font-bold text-white">{data.privacy.headline}</h3>
+      {(data.privacy || data.shop) && (
+        <div className={`grid grid-cols-1 ${data.privacy && data.shop ? "md:grid-cols-2" : ""} gap-6`}>
+          {data.privacy && (
+            <div className="bento-card rounded-2xl p-5 sm:p-6">
+              <div className="flex items-center gap-2 text-emerald-400 mb-3">
+                <ShieldCheck className="w-5 h-5" />
+                <h3 className="font-mono text-base font-bold text-white">{data.privacy.headline}</h3>
+              </div>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                {data.privacy.points.map((point) => (
+                  <li key={point.title}>
+                    <span className="text-white font-medium">{point.title}. </span>
+                    <span className="text-zinc-400">{point.description}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="space-y-2.5 text-sm">
-              {data.privacy.points.map((point) => (
-                <li key={point.title}>
-                  <span className="text-white font-medium">{point.title}. </span>
-                  <span className="text-zinc-400">{point.description}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-        {data.shop && (
-          <div className="bento-card rounded-2xl p-5 sm:p-6">
-            <div className="flex items-center gap-2 text-cyan-400 mb-3">
-              <ShoppingBag className="w-5 h-5" />
-              <h3 className="font-mono text-base font-bold text-white">{data.shop.title}</h3>
+          )}
+          {data.shop && (
+            <div className="bento-card rounded-2xl p-5 sm:p-6">
+              <div className="flex items-center gap-2 text-cyan-400 mb-3">
+                <ShoppingBag className="w-5 h-5" />
+                <h3 className="font-mono text-base font-bold text-white">{data.shop.title}</h3>
+              </div>
+              <p className="text-sm text-zinc-400 leading-relaxed">{data.shop.description}</p>
             </div>
-            <p className="text-sm text-zinc-400 leading-relaxed">{data.shop.description}</p>
-          </div>
-        )}
-      </div>
+          )}
+        </div>
+      )}
     </section>
   );
 }

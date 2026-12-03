@@ -54,7 +54,7 @@ export function ProjectCard({ project, featuredMode = false }: ProjectCardProps)
         {featuredMode && project.architectureHighlights.length > 0 && (
           <div className="mb-6 space-y-1.5">
             <span className="text-xs font-mono uppercase tracking-wider text-zinc-500">
-              Key Technical Highlights:
+              Highlights:
             </span>
             <ul className="text-xs text-zinc-400 space-y-1.5">
               {project.architectureHighlights.slice(0, 2).map((item, idx) => (

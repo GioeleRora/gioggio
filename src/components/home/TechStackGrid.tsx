@@ -11,10 +11,10 @@ export function TechStackGrid() {
           {"// 02. Technical Skills"}
         </Badge>
         <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-          Skills & Technical Proficiencies
+          Technical Skills
         </h2>
         <p className="text-zinc-400 mt-2 max-w-xl text-sm sm:text-base">
-          Tools, languages, and frameworks utilized across embedded engineering, 3D simulations, and software platforms.
+          Languages, hardware, and frameworks I build with.
         </p>
       </div>
 

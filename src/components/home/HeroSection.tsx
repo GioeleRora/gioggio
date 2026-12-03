@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowDown, Download, Sparkles } from "lucide-react";
+import { ArrowDown, Download } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { profileData } from "@/data/profile";
@@ -76,13 +76,13 @@ export function HeroSection() {
             {/* Simplified Action Buttons */}
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4">
               <Button href="/#projects" size="lg" variant="primary">
-                <span>View Technical Projects</span>
+                <span>View Projects</span>
                 <ArrowDown className="w-4 h-4" />
               </Button>
 
               <Button href="/cv" size="lg" variant="outline">
                 <Download className="w-4 h-4 text-cyan-400" />
-                <span>View & Download CV</span>
+                <span>View CV</span>
               </Button>
             </div>
 

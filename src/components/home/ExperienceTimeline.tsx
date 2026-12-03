@@ -13,10 +13,10 @@ export function ExperienceTimeline() {
             {"// 04. Experience & Education"}
           </Badge>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-            Engineering Teams & Background
+            Experience & Education
           </h2>
           <p className="text-zinc-400 mt-2 max-w-xl text-sm sm:text-base">
-            Student space robotics, embedded systems engineering, academics at Politecnico di Torino, and leadership.
+            Engineering teams, academics, and leadership.
           </p>
         </div>
 

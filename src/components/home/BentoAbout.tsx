@@ -11,10 +11,10 @@ export function BentoAbout() {
           {"// 01. About Me"}
         </Badge>
         <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-          Systems Engineering, Embedded & Software
+          Systems, Embedded & Software
         </h2>
         <p className="text-zinc-400 mt-2 max-w-xl text-sm sm:text-base">
-          From low-level microcontrollers and real-time RTOS kernels to physics simulations and distributed platforms.
+          From microcontrollers to native Android apps and 3D simulations.
         </p>
       </div>
 
@@ -26,7 +26,7 @@ export function BentoAbout() {
             <div className="flex items-center gap-3 mb-4 text-cyan-400">
               <Code2 className="w-6 h-6" />
               <h3 className="font-mono text-lg font-semibold text-zinc-100">
-                Academic Background & Student Teams
+                Background & Teams
               </h3>
             </div>
             <div className="space-y-3 text-zinc-300 text-sm sm:text-base leading-relaxed">
@@ -37,15 +37,14 @@ export function BentoAbout() {
           </div>
 
           <div className="mt-6 pt-6 border-t border-white/[0.06] flex flex-wrap gap-2">
-            <span className="text-xs font-mono text-zinc-400 self-center mr-2">Core Pillars:</span>
             <span className="px-2.5 py-1 rounded-md bg-zinc-800/80 text-xs font-mono text-cyan-300">
-              Embedded C/C++ & Microcontrollers
+              Embedded C/C++
             </span>
             <span className="px-2.5 py-1 rounded-md bg-zinc-800/80 text-xs font-mono text-emerald-300">
-              Agentic AI & Architecture
+              Edge-AI & Vision
             </span>
             <span className="px-2.5 py-1 rounded-md bg-zinc-800/80 text-xs font-mono text-purple-300">
-              Edge-AI & Simulation
+              Android & Full-Stack
             </span>
           </div>
         </div>
@@ -56,43 +55,32 @@ export function BentoAbout() {
             <div className="flex items-center gap-3 mb-4 text-emerald-400">
               <Cpu className="w-6 h-6" />
               <h3 className="font-mono text-lg font-semibold text-zinc-100">
-                Active Technical Focus
+                Current Focus
               </h3>
             </div>
-            <p className="text-sm text-zinc-300 leading-relaxed mb-4">
-              Current engineering domains and ongoing experimentation:
-            </p>
             <ul className="space-y-2.5 text-xs font-mono text-zinc-400">
               <li className="flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                <span>Real-Time Embedded C/C++ Firmware</span>
+                <span>Real-Time C/C++ Firmware</span>
               </li>
               <li className="flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                <span>Native Android & On-Device Vision (ML Kit)</span>
+                <span>Native Android & ML Kit</span>
               </li>
               <li className="flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                <span>Full-Stack & Modern Web Development</span>
+                <span>Agentic AI & Web Systems</span>
               </li>
               <li className="flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                <span>Agentic AI Workflows & Systems Architecture</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                <span>DC Motor Velocity & PWM Actuation</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                <span>3D Physics & Simulation Engines</span>
+                <span>3D Physics & Simulation</span>
               </li>
             </ul>
           </div>
 
           <div className="mt-6 pt-4 border-t border-white/[0.06]">
             <span className="text-[11px] font-mono text-emerald-400">
-              ● Rigorous engineering approach
+              ● Active R&D
             </span>
           </div>
         </div>
@@ -105,11 +93,8 @@ export function BentoAbout() {
               Primary Toolset
             </h3>
           </div>
-          <p className="text-xs text-zinc-400 mb-4">
-            Technologies utilized across engineering projects and research:
-          </p>
           <div className="flex flex-wrap gap-2">
-            {["C", "C++", "C#", "Python", "Linux", "STM32", "Docker", "Agentic AI", "Unity", "Node.js"].map(
+            {["C", "C++", "Kotlin", "C#", "Python", "Linux", "STM32", "Docker", "Unity", "Node.js"].map(
               (tech) => (
                 <span
                   key={tech}
@@ -132,13 +117,13 @@ export function BentoAbout() {
               </h3>
             </div>
             <p className="text-zinc-300 text-sm leading-relaxed">
-              Member of the <strong>IEEE-Eta Kappa Nu (IEEE-HKN, Mu Nu Chapter)</strong>, the honor society of the IEEE recognizing academic excellence. Awarded <strong>1st Place at HackTurin</strong> with the EGG Edge-AI system. Multi-year leadership experience as an AGESCI Scout Unit Leader and high-altitude volunteer work with OMG.
+              <strong>IEEE-HKN</strong> Honor Society (Mu Nu Chapter), <strong>1st Place at HackTurin</strong>, AGESCI Scout Unit Leader, and alpine volunteer with Operazione Mato Grosso.
             </p>
           </div>
 
           <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs font-mono text-zinc-400">
-            <span>Location: {profileData.location}</span>
-            <span className="text-cyan-400">Available for internships & global roles</span>
+            <span>{profileData.location}</span>
+            <span className="text-cyan-400">Open to internships</span>
           </div>
         </div>
       </div>

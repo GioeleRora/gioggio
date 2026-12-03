@@ -5,17 +5,16 @@ export const profileData: ProfileData = {
   surname: "Rora",
   role: "Computer Engineering Student @ Politecnico di Torino",
   headline:
-    "B.Sc. Computer Engineering student at Politecnico di Torino (taught entirely in English) and IEEE-HKN Honor Society member. Developing embedded firmware, Edge-AI nodes, and high-performance software systems.",
+    "Computer Engineering student at Politecnico di Torino. Building embedded firmware, Edge-AI nodes, native Android apps, and 3D simulations.",
   statusBadge: {
-    text: "Open to internship & project opportunities",
+    text: "Open to internships & projects",
     available: true,
   },
   shortBio:
-    "Passionate about embedded systems engineering, aerospace robotics, Edge-AI, and game physics simulation.",
+    "Embedded systems, Edge-AI, native Android, and 3D physics.",
   fullBio: [
-    "I am an undergraduate Computer Engineering student at Politecnico di Torino, studying in a curriculum taught entirely in English, and a member of the Mu Nu Chapter of IEEE-Eta Kappa Nu (IEEE-HKN) Honor Society.",
-    "I actively contribute to university engineering student teams, notably Team Astra (IT Division, developing embedded C firmware for an autonomous spherical lunar rover).",
-    "I led the team that won 1st Place at HackTurin with the EGG project (Edge-AI Traffic Mesh Network) and continuously engineer complex technical systems spanning embedded firmware, Agentic AI architectures, Unity 3D physics engines, and modern full-stack software platforms.",
+    "B.Sc. Computer Engineering student at Politecnico di Torino (English track).",
+    "IT Division firmware developer at Team Astra, writing bare-metal C for an autonomous spherical lunar rover.",
   ],
   location: "Turin, Italy",
   email: "gioelerora05@gmail.com",
@@ -45,17 +44,17 @@ export const profileData: ProfileData = {
     {
       number: "PoliTo",
       label: "B.Sc. Computer Engineering",
-      description: "Taught entirely in English",
+      description: "English track",
     },
     {
       number: "IEEE-HKN",
-      label: "Honor Society Member",
+      label: "Honor Society",
       description: "Mu Nu Chapter",
     },
     {
       number: "1st Place",
       label: "@ HackTurin",
-      description: "EGG Edge-AI Project",
+      description: "EGG Edge-AI",
     },
   ],
 };

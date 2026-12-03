@@ -11,10 +11,10 @@ export function FeaturedProjects() {
           {"// 03. Technical Projects"}
         </Badge>
         <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-          Featured Engineering Projects
+          Featured Projects
         </h2>
         <p className="text-zinc-400 mt-2 max-w-xl text-sm sm:text-base">
-          Edge-AI mesh networks, commercial Android systems, 3D physics simulations, and full-stack event platforms.
+          Edge-AI, native Android, 3D physics, and web platforms.
         </p>
       </div>
 
