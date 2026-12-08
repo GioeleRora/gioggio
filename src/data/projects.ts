@@ -9,7 +9,7 @@ export const projectsData: ProjectItem[] = [
     fullDescription:
       "Distributed mesh node running on-camera neural inference on dual-core hardware to track urban traffic with <7 ms latency and zero raw video transmission.",
     takeaways:
-      "Working under tight hackathon pressure taught me to perform at full potential in very little time and take ownership of tough choices. Managing marketing alongside Leonardo and pushing for an ambitious 3D enclosure—designed around product identity rather than the easiest print—showed me how teamwork and a 360° product vision turn a prototype into a winning pitch.",
+      "Working under tight hackathon pressure taught me to perform at full potential in very little time and take ownership of tough choices. Managing marketing and pushing for an ambitious 3D enclosure—designed around product identity rather than the easiest print—showed me how teamwork and a 360° product vision turn a prototype into a winning pitch.",
     category: "edge-ai",
     categoryLabel: "Edge-AI & Embedded",
     featured: true,
