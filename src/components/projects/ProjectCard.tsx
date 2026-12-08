@@ -31,11 +31,18 @@ export function ProjectCard({ project }: ProjectCardProps) {
         )}
 
         {/* Title */}
-        <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-cyan-400 transition-colors mb-2.5">
-          <Link href={`/progetti/${project.slug}`} className="inline-flex items-center gap-1.5">
-            <span>{project.title}</span>
-          </Link>
-        </h3>
+        <div className="flex items-baseline justify-between gap-3 mb-2.5">
+          <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-cyan-400 transition-colors">
+            <Link href={`/progetti/${project.slug}`} className="inline-flex items-center gap-1.5">
+              <span>{project.title}</span>
+            </Link>
+          </h3>
+          {project.status && (
+            <span className="text-[11px] font-mono text-amber-400/90 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-md shrink-0">
+              {project.status}
+            </span>
+          )}
+        </div>
 
         {/* Concise description */}
         <p className="text-zinc-400 text-sm leading-relaxed mb-5">

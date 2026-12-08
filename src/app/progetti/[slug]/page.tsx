@@ -69,9 +69,16 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
       {/* Header */}
       <header className="mb-12 pb-8 border-b border-white/[0.07]">
-        <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
-          {project.title}
-        </h1>
+        <div className="flex flex-wrap items-center gap-3 mb-4">
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
+            {project.title}
+          </h1>
+          {project.status && (
+            <span className="text-xs font-mono text-amber-400 bg-amber-500/10 border border-amber-500/25 px-2.5 py-1 rounded-lg">
+              {project.status}
+            </span>
+          )}
+        </div>
 
         <p className="text-base sm:text-lg text-zinc-300 max-w-2xl leading-relaxed mb-6">
           {project.summary}
@@ -233,6 +240,18 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           <p className="text-sm text-zinc-300 leading-relaxed">{project.fullDescription}</p>
         </div>
       </section>
+
+      {/* What I Learned */}
+      {project.takeaways && (
+        <section className="mb-14">
+          <div className="bento-card rounded-2xl p-6 sm:p-7 border-l-2 border-l-cyan-400/70">
+            <h2 className="text-lg font-bold text-white mb-3">What I Learned</h2>
+            <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
+              {project.takeaways}
+            </p>
+          </div>
+        </section>
+      )}
 
       {/* Challenges */}
       {project.challengesAndSolutions.length > 0 && (

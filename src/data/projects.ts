@@ -8,6 +8,8 @@ export const projectsData: ProjectItem[] = [
       "~€100 Edge-AI traffic node replacing €15k+ sensors. 1st Place at HackTurin.",
     fullDescription:
       "Distributed mesh node running on-camera neural inference on dual-core hardware to track urban traffic with <7 ms latency and zero raw video transmission.",
+    takeaways:
+      "Working under tight hackathon pressure taught me to perform at full potential in very little time and take ownership of tough choices. Managing marketing alongside Leonardo and pushing for an ambitious 3D enclosure—designed around product identity rather than the easiest print—showed me how teamwork and a 360° product vision turn a prototype into a winning pitch.",
     category: "edge-ai",
     categoryLabel: "Edge-AI & Embedded",
     featured: true,
@@ -63,6 +65,8 @@ export const projectsData: ProjectItem[] = [
       "Android alarm (public beta) with zero snooze, 100% locked volume, 3D-printed NFC disarm, and focus app blocker.",
     fullDescription:
       "Built natively in Kotlin and Jetpack Compose with Room persistence. Alarm engine, NFC reader, pose tracking, and app blocker all run 100% offline on-device.",
+    takeaways:
+      "TapOut taught me to be pragmatic: taking a real everyday problem and building a feasible, reliable, user-friendly solution around it. Beyond the code, it pushed me into the business side—product positioning, hardware, website, and beta rollout—approaching it almost like a startup, which remains a real option for what comes next.",
     category: "mobile-app",
     categoryLabel: "Native Android & Systems",
     featured: true,
@@ -180,10 +184,13 @@ export const projectsData: ProjectItem[] = [
   {
     slug: "drone-delivery-simulator",
     title: "Drone Delivery Simulator",
+    status: "Unfinished",
     summary:
-      "Unity 3D flight simulator with real-time aerodynamics, shifting payload mass, and battery drain.",
+      "Unfinished Unity 3D flight simulator exploring real-time aerodynamics, shifting payload mass, and battery drain.",
     fullDescription:
       "Custom multirotor physics engine modeling drag, inertia changes on payload drop, and motor power draw, paired with procedural missions and seamless level streaming.",
+    takeaways:
+      "This project was never finished, yet it was one of my most valuable learning experiences. Building it taught me how to use agentic AI effectively—how to structure workflows, split complex tasks, and pick the right agents for each job.",
     category: "simulation",
     categoryLabel: "3D Physics & Simulation",
     featured: true,
@@ -220,6 +227,8 @@ export const projectsData: ProjectItem[] = [
       "Zero-build web planner computing optimal Scout route dates via interactive heatmaps.",
     fullDescription:
       "Replaces group polls with a 62-day touch calendar, Neon PostgreSQL persistence, and a sliding-window algorithm that finds the highest-attendance continuous date range.",
+    takeaways:
+      "As my first real project, Route 2025 taught me how to turn my technical skills into practical software that solves a real problem for real people.",
     category: "web-app",
     categoryLabel: "Full-Stack Web App",
     featured: true,

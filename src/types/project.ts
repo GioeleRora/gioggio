@@ -31,8 +31,10 @@ export interface ProjectOfficialSite {
 export interface ProjectItem {
   slug: string;
   title: string;
+  status?: string;
   summary: string;
   fullDescription: string;
+  takeaways?: string;
   category: ProjectCategory;
   categoryLabel: string;
   featured: boolean;
