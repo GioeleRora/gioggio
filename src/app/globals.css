@@ -26,33 +26,31 @@ body {
   overflow-x: hidden;
 }
 
-/* Background grid subtile */
+/* Subtle dot pattern for hero */
 .tech-grid-bg {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
-/* Subtle technological circuit/mesh pattern for content sections */
+/* Subtle ambient background pattern for main sections */
 .tech-section-pattern {
-  background-image: 
-    radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
-  background-size: 24px 24px, 96px 96px, 96px 96px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
-/* Bento card glassmorphism style */
+/* Glassmorphism card with crisp top highlight */
 .bento-card {
-  background-color: rgba(14, 18, 26, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: linear-gradient(180deg, rgba(20, 25, 38, 0.72) 0%, rgba(12, 15, 23, 0.82) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border-top-color: rgba(255, 255, 255, 0.13);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .bento-card:hover {
-  border-color: rgba(0, 245, 255, 0.3);
-  box-shadow: 0 0 25px -5px rgba(0, 245, 255, 0.15);
+  border-color: rgba(56, 189, 248, 0.28);
+  box-shadow: 0 12px 32px -12px rgba(0, 245, 255, 0.14);
   transform: translateY(-2px);
 }
 

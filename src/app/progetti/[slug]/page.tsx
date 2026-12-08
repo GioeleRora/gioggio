@@ -2,10 +2,9 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
-import { ArrowLeft, ArrowUpRight, Layers, ShieldCheck, Sparkles, Camera, Play } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Sparkles, Play } from "lucide-react";
 import { GithubIcon } from "@/components/ui/Icons";
 import { projectsData } from "@/data/projects";
-import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { ProjectOfficialSite } from "@/components/projects/ProjectOfficialSite";
 
@@ -56,44 +55,33 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   }
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16">
-      {/* Direct back link to the main projects section */}
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-14">
+      {/* Back navigation */}
       <div className="mb-8">
         <Link
           href="/#projects"
           className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-cyan-400 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Back to Portfolio Overview</span>
+          <span>Projects</span>
         </Link>
       </div>
 
-      {/* Header Info */}
-      <div className="mb-12 pb-8 border-b border-white/[0.08]">
-        <div className="flex flex-wrap items-center gap-3 mb-4">
-          <Badge variant="cyan" size="sm">
-            {project.categoryLabel}
-          </Badge>
-          {project.featured && (
-            <Badge variant="emerald" size="sm">
-              Featured Project
-            </Badge>
-          )}
-        </div>
-
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
+      {/* Header */}
+      <header className="mb-12 pb-8 border-b border-white/[0.07]">
+        <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
           {project.title}
         </h1>
 
-        <p className="text-lg text-zinc-300 max-w-3xl leading-relaxed mb-6">
+        <p className="text-base sm:text-lg text-zinc-300 max-w-2xl leading-relaxed mb-6">
           {project.summary}
         </p>
 
-        {/* Action buttons & Links */}
+        {/* Actions */}
         <div className="flex flex-wrap items-center gap-3">
           {project.liveUrl && (
             <Button href={project.liveUrl} external variant="primary" size="md">
-              <span>{project.liveLabel ?? "Open Live Demo"}</span>
+              <span>{project.liveLabel ?? "Live Demo"}</span>
               <ArrowUpRight className="w-4 h-4" />
             </Button>
           )}
@@ -101,14 +89,14 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           {project.devpostUrl && (
             <Button href={project.devpostUrl} external variant="outline" size="md">
               <Sparkles className="w-4 h-4 text-cyan-400" />
-              <span>Devpost Submission</span>
+              <span>Devpost</span>
             </Button>
           )}
 
           {project.videoUrl && (
             <Button href={project.videoUrl} external variant="outline" size="md">
               <Play className="w-4 h-4 fill-current text-rose-500" />
-              <span>Watch Video Pitch</span>
+              <span>Video Pitch</span>
             </Button>
           )}
 
@@ -116,71 +104,60 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             project.repoUrls.map((repo, idx) => (
               <Button key={idx} href={repo.url} external variant="outline" size="md">
                 <GithubIcon className="w-4 h-4" />
-                <span>GitHub: {repo.label}</span>
+                <span>{repo.label}</span>
               </Button>
             ))
           ) : (
             project.repoUrl && (
               <Button href={project.repoUrl} external variant="outline" size="md">
                 <GithubIcon className="w-4 h-4" />
-                <span>GitHub Repository</span>
+                <span>GitHub</span>
               </Button>
             )
           )}
         </div>
 
-        {/* Tags */}
+        {/* Tech tags */}
         <div className="flex flex-wrap gap-2 mt-6">
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="px-3 py-1 rounded-lg bg-zinc-900 border border-white/[0.06] text-xs font-mono text-zinc-300"
+              className="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.07] text-xs font-mono text-zinc-300"
             >
               {tag}
             </span>
           ))}
         </div>
-      </div>
+      </header>
 
-      {/* Video Presentation & Live Pitch if available */}
+      {/* Video */}
       {project.videoUrl && (
-        <div className="mb-16">
-          <div className="mb-4">
-            <h2 className="text-xl font-mono font-bold text-white flex items-center gap-2">
-              <Play className="w-5 h-5 text-cyan-400 fill-cyan-400/20" />
-              <span>Video Pitch</span>
-            </h2>
-          </div>
-
-          <div className="bento-card rounded-2xl p-3 sm:p-4 border border-white/[0.08] overflow-hidden">
-            <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-zinc-950 border border-white/[0.04]">
+        <section className="mb-14">
+          <h2 className="text-xl font-bold text-white mb-4">Video</h2>
+          <div className="bento-card rounded-2xl p-3 sm:p-4 overflow-hidden">
+            <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-zinc-950">
               <iframe
                 src={getYouTubeEmbedUrl(project.videoUrl)}
-                title={`${project.title} Video Presentation`}
+                title={`${project.title} Video`}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
                 className="absolute inset-0 w-full h-full border-0"
               />
             </div>
           </div>
-        </div>
+        </section>
       )}
 
-      {/* Official website summary (content mirrored from the project's own site) */}
+      {/* Official site summary */}
       {project.officialSite && <ProjectOfficialSite data={project.officialSite} />}
 
-      {/* Visual Interface & System Captures if available */}
+      {/* Gallery */}
       {project.screenshots && project.screenshots.length > 0 && (
-        <div className="mb-16">
-          <div className="mb-6">
-            <h2 className="text-xl font-mono font-bold text-white flex items-center gap-2">
-              <Camera className="w-5 h-5 text-cyan-400" />
-              <span>Screenshots</span>
-            </h2>
-          </div>
+        <section className="mb-14">
+          <h2 className="text-xl font-bold text-white mb-6">Gallery</h2>
 
           <div
-            className={`grid gap-6 ${
+            className={`grid gap-5 ${
               project.screenshotAspect === "portrait"
                 ? project.screenshots.length === 2
                   ? "grid-cols-1 sm:grid-cols-2 max-w-3xl mx-auto"
@@ -193,7 +170,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             {project.screenshots.map((shot, idx) => (
               <div
                 key={idx}
-                className={`bento-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between group overflow-hidden ${
+                className={`bento-card rounded-2xl p-4 flex flex-col justify-between group overflow-hidden ${
                   project.screenshotAspect !== "portrait" &&
                   idx === 0 &&
                   project.screenshots &&
@@ -204,7 +181,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 }`}
               >
                 <div
-                  className={`relative w-full rounded-xl overflow-hidden bg-zinc-950 border border-white/[0.08] mb-4 ${
+                  className={`relative w-full rounded-xl overflow-hidden bg-zinc-950 border border-white/[0.07] mb-3.5 ${
                     project.screenshotAspect === "portrait"
                       ? project.slug === "tapout-alarm"
                         ? "aspect-[620/1386]"
@@ -225,36 +202,22 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     }
                     className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/40 via-transparent to-transparent pointer-events-none" />
                 </div>
 
                 <div>
-                  <div className="flex items-center gap-2 mb-1.5">
-                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                      SYS.IMG // 0{idx + 1}
-                    </span>
-                    <h3 className="text-base font-bold text-white tracking-tight">
-                      {shot.title}
-                    </h3>
-                  </div>
-                  <p className="text-xs text-zinc-400 leading-relaxed font-sans">
-                    {shot.caption}
-                  </p>
+                  <h3 className="text-sm font-bold text-white mb-1">{shot.title}</h3>
+                  <p className="text-xs text-zinc-400 leading-relaxed">{shot.caption}</p>
                 </div>
               </div>
             ))}
           </div>
-        </div>
+        </section>
       )}
 
-      {/* Technical Architecture & Deep Dive */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-        {/* Architecture Highlights */}
-        <div className="bento-card rounded-2xl p-6 sm:p-8">
-          <div className="flex items-center gap-2 mb-4 text-cyan-400">
-            <Layers className="w-5 h-5" />
-            <h3 className="font-mono text-lg font-bold text-white">Architectural Highlights</h3>
-          </div>
+      {/* Architecture & Overview */}
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
+        <div className="bento-card rounded-2xl p-6 sm:p-7">
+          <h2 className="text-lg font-bold text-white mb-4">Architecture</h2>
           <ul className="space-y-3 text-sm text-zinc-300">
             {project.architectureHighlights.map((point, idx) => (
               <li key={idx} className="flex items-start gap-2.5">
@@ -265,66 +228,40 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </ul>
         </div>
 
-        {/* Full Overview Description */}
-        <div className="bento-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
-          <div>
-            <div className="flex items-center gap-2 mb-4 text-emerald-400">
-              <Sparkles className="w-5 h-5" />
-              <h3 className="font-mono text-lg font-bold text-white">System Overview</h3>
-            </div>
-            <p className="text-sm text-zinc-300 leading-relaxed">
-              {project.fullDescription}
-            </p>
-          </div>
-
-          <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs font-mono text-zinc-400">
-            <span>Category: {project.categoryLabel}</span>
-            <span className="text-emerald-400">Production Ready</span>
-          </div>
+        <div className="bento-card rounded-2xl p-6 sm:p-7">
+          <h2 className="text-lg font-bold text-white mb-4">Overview</h2>
+          <p className="text-sm text-zinc-300 leading-relaxed">{project.fullDescription}</p>
         </div>
-      </div>
+      </section>
 
-      {/* Challenges & Solutions */}
+      {/* Challenges */}
       {project.challengesAndSolutions.length > 0 && (
-        <div className="mb-16">
-          <h2 className="text-2xl font-bold text-white mb-6 font-mono flex items-center gap-2">
-            <ShieldCheck className="w-6 h-6 text-emerald-400" />
-            <span>Challenges & Solutions</span>
-          </h2>
+        <section className="mb-14">
+          <h2 className="text-xl font-bold text-white mb-5">Challenges</h2>
 
-          <div className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {project.challengesAndSolutions.map((item, idx) => (
-              <div key={idx} className="bento-card rounded-xl p-6">
-                <div className="mb-2">
-                  <span className="text-xs font-mono uppercase tracking-wider text-amber-400 font-semibold block mb-1">
-                    The Challenge:
-                  </span>
-                  <p className="text-sm font-medium text-white">{item.challenge}</p>
-                </div>
-                <div className="mt-3 pt-3 border-t border-white/[0.06]">
-                  <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold block mb-1">
-                    The Engineering Solution:
-                  </span>
-                  <p className="text-sm text-zinc-300">{item.solution}</p>
-                </div>
+              <div key={idx} className="bento-card rounded-2xl p-5 sm:p-6">
+                <p className="text-sm font-semibold text-white mb-2">{item.challenge}</p>
+                <p className="text-sm text-zinc-400 leading-relaxed">{item.solution}</p>
               </div>
             ))}
           </div>
-        </div>
+        </section>
       )}
 
-      {/* Clean Bottom Navigation */}
-      <div className="pt-8 border-t border-white/[0.08] flex items-center justify-between">
+      {/* Bottom Navigation */}
+      <div className="pt-8 border-t border-white/[0.07] flex items-center justify-between">
         <Link
           href="/#projects"
           className="inline-flex items-center gap-2 text-sm font-mono text-zinc-400 hover:text-white transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Back to Projects</span>
+          <span>All Projects</span>
         </Link>
 
         <Button href="/#contact" variant="primary" size="sm">
-          <span>Get in Touch</span>
+          <span>Contact</span>
         </Button>
       </div>
     </div>

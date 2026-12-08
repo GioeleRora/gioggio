@@ -3,7 +3,7 @@ import { ProjectItem } from "@/types/project";
 export const projectsData: ProjectItem[] = [
   {
     slug: "egg-edge-ai",
-    title: "EGG – Edge-AI Traffic Mesh",
+    title: "EGG",
     summary:
       "~€100 Edge-AI traffic node replacing €15k+ sensors. 1st Place at HackTurin.",
     fullDescription:

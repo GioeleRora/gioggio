@@ -1,106 +1,112 @@
 import Image from "next/image";
-import { ArrowDown, Download } from "lucide-react";
+import { ArrowDown, FileText, Mail } from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { profileData } from "@/data/profile";
 
 export function HeroSection() {
   return (
-    <section className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center py-16 sm:py-24 px-4 sm:px-6 overflow-hidden tech-grid-bg">
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute top-1/3 right-1/4 translate-x-1/4 -translate-y-1/2 w-[450px] h-[320px] bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none" />
+    <section className="relative min-h-[calc(100vh-5rem)] flex items-center justify-center py-16 sm:py-24 px-4 sm:px-6 overflow-hidden tech-grid-bg">
+      {/* Ambient lighting */}
+      <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[340px] bg-cyan-500/12 rounded-full blur-[130px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 translate-x-1/4 w-[440px] h-[300px] bg-emerald-500/10 rounded-full blur-[130px] pointer-events-none" />
 
-      <div className="max-w-6xl mx-auto w-full relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          
-          {/* Left Column: Round Profile Photo on the Left */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-start order-1 w-full">
+      <div className="max-w-5xl mx-auto w-full relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Portrait */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-start order-1">
             <div className="relative group">
-              {/* Outer ambient glow */}
               <div className="absolute -inset-2 bg-gradient-to-tr from-cyan-500/30 via-emerald-500/20 to-purple-500/25 rounded-full blur-2xl opacity-75 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
 
-              {/* Circular Tech Frame */}
-              <div className="relative p-2 sm:p-2.5 rounded-full bg-gradient-to-b from-white/15 via-zinc-900/90 to-zinc-950 border border-white/15 shadow-2xl backdrop-blur-xl">
-                {/* Inner circular image viewport */}
-                <div className="relative w-56 h-56 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-full overflow-hidden bg-zinc-950 border-2 border-white/15">
+              <div className="relative p-2 rounded-full bg-gradient-to-b from-white/15 via-zinc-900/90 to-zinc-950 border border-white/15 shadow-2xl">
+                <div className="relative w-52 h-52 sm:w-68 sm:h-68 lg:w-76 lg:h-76 rounded-full overflow-hidden bg-zinc-950 border border-white/10">
                   <Image
                     src={profileData.avatarUrl || "/gioele.jpg"}
-                    alt={`${profileData.name} ${profileData.surname} – Computer Engineering @ Politecnico di Torino`}
+                    alt={`${profileData.name} ${profileData.surname}`}
                     fill
                     priority
-                    sizes="(max-width: 640px) 224px, (max-width: 1024px) 288px, 320px"
-                    className="object-cover object-center filter contrast-[1.03] transition-transform duration-700 ease-out group-hover:scale-105"
+                    sizes="(max-width: 640px) 208px, (max-width: 1024px) 272px, 304px"
+                    className="object-cover object-center contrast-[1.03] transition-transform duration-700 ease-out group-hover:scale-105"
                   />
-
-                  {/* Gentle gradient overlay for contrast */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
-                </div>
-
-                {/* Floating Status Pill on bottom of circle */}
-                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap">
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-950/90 border border-white/15 shadow-xl backdrop-blur-md text-xs font-mono">
-                    <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                    <span className="text-zinc-200 font-semibold">{profileData.name} {profileData.surname}</span>
-                    <span className="text-zinc-500">•</span>
-                    <span className="text-cyan-400">Team Astra</span>
-                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Text, CTAs, Highlights */}
+          {/* Intro */}
           <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left order-2">
-            {/* Availability Badge */}
-            <div className="mb-6">
+            <div className="mb-5">
               <Badge variant="emerald" size="md" dot pulse>
                 {profileData.statusBadge.text}
               </Badge>
             </div>
 
-            {/* Main Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-6 leading-[1.1]">
-              Computer Engineering,{" "}
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-5 leading-[1.05]">
+              {profileData.name}{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-emerald-400 to-cyan-300">
-                Embedded
-              </span>{" "}
-              & Intelligent Systems.
+                {profileData.surname}
+              </span>
             </h1>
 
-            {/* Subtitle / Description */}
-            <p className="text-base sm:text-lg text-zinc-300 max-w-xl mb-8 leading-relaxed font-normal">
+            <p className="text-base sm:text-lg text-zinc-300 max-w-xl mb-8 leading-relaxed">
               {profileData.headline}
             </p>
 
-            {/* Simplified Action Buttons */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+            {/* CTAs + Quick Socials */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
               <Button href="/#projects" size="lg" variant="primary">
-                <span>View Projects</span>
+                <span>Projects</span>
                 <ArrowDown className="w-4 h-4" />
               </Button>
 
               <Button href="/cv" size="lg" variant="outline">
-                <Download className="w-4 h-4 text-cyan-400" />
-                <span>View CV</span>
+                <FileText className="w-4 h-4 text-cyan-400" />
+                <span>CV</span>
               </Button>
+
+              <div className="flex items-center gap-1.5 ml-1">
+                <a
+                  href={profileData.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  className="p-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-zinc-400 hover:text-white hover:border-cyan-500/40 transition-colors"
+                >
+                  <GithubIcon className="w-4 h-4" />
+                </a>
+                <a
+                  href={profileData.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="p-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-zinc-400 hover:text-cyan-400 hover:border-cyan-500/40 transition-colors"
+                >
+                  <LinkedinIcon className="w-4 h-4" />
+                </a>
+                <a
+                  href={`mailto:${profileData.email}`}
+                  aria-label="Email"
+                  className="p-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-zinc-400 hover:text-emerald-400 hover:border-emerald-500/40 transition-colors"
+                >
+                  <Mail className="w-4 h-4" />
+                </a>
+              </div>
             </div>
 
-            {/* Highlights bar */}
-            <div className="grid grid-cols-3 gap-4 sm:gap-6 mt-12 pt-8 border-t border-white/[0.08] w-full max-w-xl">
+            {/* Key Facts */}
+            <div className="grid grid-cols-3 gap-4 sm:gap-8 mt-10 pt-7 border-t border-white/[0.08] w-full max-w-lg">
               {profileData.highlights.map((item, idx) => (
-                <div key={idx} className="flex flex-col items-center lg:items-start text-center lg:text-left">
-                  <span className="font-mono text-2xl sm:text-3xl font-extrabold text-white">
+                <div key={idx} className="flex flex-col items-center lg:items-start">
+                  <span className="font-mono text-xl sm:text-2xl font-bold text-white">
                     {item.number}
                   </span>
-                  <span className="text-xs sm:text-sm text-zinc-400 mt-1 font-medium">
-                    {item.label}
-                  </span>
+                  <span className="text-xs text-zinc-400 mt-0.5">{item.label}</span>
                 </div>
               ))}
             </div>
           </div>
-
         </div>
       </div>
     </section>

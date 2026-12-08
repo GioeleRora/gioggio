@@ -1,115 +1,68 @@
-import { Briefcase, GraduationCap, Download, Users, HeartHandshake } from "lucide-react";
-import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { cvData } from "@/data/cv";
 
 export function ExperienceTimeline() {
   return (
-    <section id="experience" className="py-24 px-4 sm:px-6 max-w-5xl mx-auto border-t border-white/[0.06]">
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-        <div>
-          <Badge variant="purple" size="sm" className="mb-3">
-            {"// 04. Experience & Education"}
-          </Badge>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-            Experience & Education
-          </h2>
-          <p className="text-zinc-400 mt-2 max-w-xl text-sm sm:text-base">
-            Engineering teams, academics, and leadership.
-          </p>
-        </div>
-
-        {/* Single clean Resume button */}
-        <Button href="/cv" variant="outline" size="md">
-          <Download className="w-4 h-4 text-cyan-400" />
-          <span>View & Download CV</span>
-        </Button>
+    <section id="experience" className="scroll-mt-20 py-20 px-4 sm:px-6 max-w-5xl mx-auto">
+      <div className="flex items-baseline justify-between gap-4 mb-10">
+        <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+          Experience
+        </h2>
+        <Link
+          href="/cv"
+          className="inline-flex items-center gap-1 text-sm font-mono text-cyan-400 hover:text-cyan-300 transition-colors"
+        >
+          <span>Full CV</span>
+          <ArrowUpRight className="w-4 h-4" />
+        </Link>
       </div>
 
-      {/* Experience List */}
-      <div className="space-y-6">
+      {/* Clean vertical timeline */}
+      <div className="relative pl-6 border-l border-white/[0.08] space-y-6 mb-16">
         {cvData.workExperiences.map((exp, index) => (
-          <div
-            key={index}
-            className="bento-card rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-start justify-between gap-4"
-          >
-            <div className="flex items-start gap-4">
-              <div className="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 shrink-0 mt-1">
-                {exp.role.includes("Scout") ? (
-                  <Users className="w-5 h-5 text-purple-400" />
-                ) : exp.role.includes("Volunteer") ? (
-                  <HeartHandshake className="w-5 h-5 text-emerald-400" />
-                ) : (
-                  <Briefcase className="w-5 h-5" />
-                )}
-              </div>
-              <div>
-                <div className="flex flex-wrap items-center gap-2 mb-1">
-                  <h3 className="text-lg font-bold text-white">{exp.role}</h3>
-                  <span className="text-zinc-500">@</span>
-                  <span className="text-cyan-400 font-semibold">{exp.company}</span>
-                  {exp.current && (
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[11px] font-mono">
-                      Present
-                    </span>
-                  )}
+          <div key={index} className="relative">
+            {/* Timeline dot */}
+            <span
+              className={`absolute -left-[29px] top-6 h-2.5 w-2.5 rounded-full border-2 border-[#08090d] ${
+                exp.current ? "bg-emerald-400 shadow-[0_0_10px_rgba(16,185,129,0.7)]" : "bg-zinc-500"
+              }`}
+            />
+
+            <div className="bento-card rounded-2xl p-5 sm:p-6">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-2">
+                <div className="flex flex-wrap items-baseline gap-x-2">
+                  <h3 className="text-base sm:text-lg font-bold text-white">{exp.role}</h3>
+                  <span className="text-sm text-cyan-400 font-medium">{exp.company}</span>
                 </div>
-                <p className="text-sm text-zinc-300 mb-4 max-w-2xl leading-relaxed">
-                  {exp.description}
-                </p>
-
-                {/* Achievements */}
-                <ul className="space-y-1.5 text-xs text-zinc-400 mb-4">
-                  {exp.achievements.map((ach, aIdx) => (
-                    <li key={aIdx} className="flex items-start gap-2">
-                      <span className="text-emerald-400 font-mono mt-0.5">✓</span>
-                      <span>{ach}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                {/* Tech tags */}
-                <div className="flex flex-wrap gap-1.5">
-                  {exp.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2 py-0.5 rounded bg-zinc-900 border border-white/[0.06] text-[11px] font-mono text-zinc-400"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+                <span className="font-mono text-xs text-zinc-500 shrink-0">{exp.period}</span>
               </div>
-            </div>
 
-            <div className="md:text-right shrink-0">
-              <span className="font-mono text-xs text-zinc-400 block">{exp.period}</span>
-              <span className="text-xs text-zinc-500">{exp.location}</span>
+              <p className="text-sm text-zinc-400 leading-relaxed max-w-2xl">
+                {exp.description}
+              </p>
             </div>
           </div>
         ))}
+      </div>
 
-        {/* Education Section embedded directly - No extra page hops */}
-        <div className="pt-6">
-          <h3 className="text-sm font-mono uppercase tracking-wider text-purple-400 font-semibold mb-4 flex items-center gap-2">
-            <GraduationCap className="w-4 h-4" />
-            <span>Academic Education & Honors</span>
-          </h3>
-
-          <div className="space-y-4">
-            {cvData.education.map((edu, index) => (
-              <div key={index} className="bento-card rounded-2xl p-6">
-                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-1">
-                  <h4 className="text-base font-bold text-white">{edu.degree}</h4>
-                  <span className="text-xs font-mono text-zinc-400">{edu.period}</span>
-                </div>
-                <span className="text-xs font-mono text-cyan-400 block mb-2">{edu.institution}</span>
-                {edu.description && <p className="text-xs text-zinc-300 leading-relaxed">{edu.description}</p>}
-              </div>
-            ))}
+      {/* Compact Education Grid */}
+      <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white mb-6">
+        Education
+      </h3>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {cvData.education.map((edu, index) => (
+          <div key={index} className="bento-card rounded-2xl p-5 flex flex-col justify-between gap-3">
+            <div>
+              <span className="text-xs font-mono text-zinc-500 block mb-1.5">{edu.period}</span>
+              <h4 className="text-base font-bold text-white leading-snug mb-1">{edu.degree}</h4>
+              <span className="text-xs text-cyan-400 block mb-2.5">{edu.institution}</span>
+              {edu.description && (
+                <p className="text-xs text-zinc-400 leading-relaxed">{edu.description}</p>
+              )}
+            </div>
           </div>
-        </div>
+        ))}
       </div>
     </section>
   );

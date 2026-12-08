@@ -1,7 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { Download, Briefcase, GraduationCap, Award, Globe, Mail, MapPin, ArrowLeft, Phone, ExternalLink, FileText } from "lucide-react";
-import { Badge } from "@/components/ui/Badge";
+import { Download, Globe, Mail, MapPin, ArrowLeft, Phone, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { cvData } from "@/data/cv";
 import { profileData } from "@/data/profile";
@@ -9,38 +8,33 @@ import { CvPrintButton } from "@/components/cv/CvPrintButton";
 import { LinkedinIcon } from "@/components/ui/Icons";
 
 export const metadata: Metadata = {
-  title: "Curriculum Vitae | Gioele Rora",
+  title: "CV | Gioele Rora",
   description:
-    "Curriculum Vitae of Gioele Rora: B.Sc. Computer Engineering @ Politecnico di Torino, IEEE-HKN, and Team Astra.",
+    "Curriculum Vitae of Gioele Rora — B.Sc. Computer Engineering @ Politecnico di Torino.",
 };
 
 export default function CvPage() {
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16">
-      {/* Back button */}
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-14">
       <div className="mb-8">
         <Link
           href="/"
           className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-cyan-400 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Back to Portfolio Overview</span>
+          <span>Home</span>
         </Link>
       </div>
 
-      {/* Top Action Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 pb-6 border-b border-white/[0.08]">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 pb-6 border-b border-white/[0.07]">
         <div>
-          <Badge variant="purple" size="sm" className="mb-2">
-            {"// Curriculum Vitae"}
-          </Badge>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-white">
             {profileData.name} {profileData.surname}
           </h1>
-          <p className="text-zinc-400 text-sm font-mono mt-1">{profileData.role}</p>
+          <p className="text-zinc-400 text-sm mt-1">{profileData.role}</p>
         </div>
 
-        {/* Action Buttons */}
         <div className="flex flex-wrap items-center gap-2.5">
           <Button href={cvData.pdfDownloadUrl} external size="md" variant="outline">
             <ExternalLink className="w-4 h-4 text-cyan-400" />
@@ -49,63 +43,26 @@ export default function CvPage() {
 
           <Button href={cvData.pdfDownloadUrl} external download size="md" variant="primary">
             <Download className="w-4 h-4" />
-            <span>Download PDF</span>
+            <span>Download</span>
           </Button>
 
           <CvPrintButton />
         </div>
       </div>
 
-      {/* Embedded Official PDF Viewer */}
+      {/* PDF Viewer */}
       <section className="mb-12">
-        <div className="flex items-center justify-between gap-4 mb-4">
-          <h2 className="text-sm font-mono uppercase tracking-wider text-cyan-400 font-semibold flex items-center gap-2">
-            <FileText className="w-4 h-4" />
-            <span>{"// Official PDF Preview"}</span>
-          </h2>
-          <a
-            href={cvData.pdfDownloadUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-cyan-400 transition-colors"
-          >
-            <span>Open full screen</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
-        </div>
-        <div className="bento-card rounded-2xl overflow-hidden border border-white/[0.08] bg-zinc-950/90">
+        <div className="bento-card rounded-2xl overflow-hidden bg-zinc-950/90">
           <iframe
             src={`${cvData.pdfDownloadUrl}#view=FitH`}
-            title="Gioele Rora Curriculum Vitae PDF"
-            className="w-full h-[650px] sm:h-[850px] border-0"
+            title="Gioele Rora CV PDF"
+            className="w-full h-[640px] sm:h-[820px] border-0"
           />
-          <div className="px-4 py-3 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-zinc-400 bg-zinc-950/60">
-            <span>Previewing cv-gioele.pdf directly in browser</span>
-            <div className="flex items-center gap-4">
-              <a
-                href={cvData.pdfDownloadUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-cyan-400 hover:underline inline-flex items-center gap-1"
-              >
-                <span>Open in new tab</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
-              <a
-                href={cvData.pdfDownloadUrl}
-                download
-                className="text-emerald-400 hover:underline inline-flex items-center gap-1"
-              >
-                <span>Download PDF</span>
-                <Download className="w-3 h-3" />
-              </a>
-            </div>
-          </div>
         </div>
       </section>
 
-      {/* CV Contact & Meta strip */}
-      <div className="bento-card rounded-2xl p-6 mb-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-xs font-mono text-zinc-300">
+      {/* Contact strip */}
+      <div className="bento-card rounded-2xl p-5 mb-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-xs font-mono text-zinc-300">
         <div className="flex items-center gap-2">
           <MapPin className="w-4 h-4 text-cyan-400 shrink-0" />
           <span>{profileData.location}</span>
@@ -138,58 +95,45 @@ export default function CvPage() {
         )}
       </div>
 
-      {/* Professional Summary */}
+      {/* Summary */}
       <section className="mb-12">
-        <h2 className="text-sm font-mono uppercase tracking-wider text-cyan-400 font-semibold mb-4 flex items-center gap-2">
-          <span>{"// Professional Summary"}</span>
-        </h2>
-        <div className="bento-card rounded-2xl p-6 sm:p-7 text-sm text-zinc-300 leading-relaxed">
+        <h2 className="text-lg font-bold text-white mb-4">Summary</h2>
+        <div className="bento-card rounded-2xl p-5 sm:p-6 text-sm text-zinc-300 leading-relaxed">
           {cvData.summary}
         </div>
       </section>
 
-      {/* Work Experiences */}
+      {/* Experience */}
       <section className="mb-12">
-        <h2 className="text-sm font-mono uppercase tracking-wider text-emerald-400 font-semibold mb-6 flex items-center gap-2">
-          <Briefcase className="w-4 h-4" />
-          <span>{"// Engineering Experience & Student Teams"}</span>
-        </h2>
+        <h2 className="text-lg font-bold text-white mb-5">Experience</h2>
 
-        <div className="space-y-6">
+        <div className="space-y-4">
           {cvData.workExperiences.map((exp, index) => (
-            <div key={index} className="bento-card rounded-2xl p-6 sm:p-7">
-              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-2">
-                <div className="flex flex-wrap items-baseline gap-2">
-                  <h3 className="text-lg font-bold text-white">{exp.role}</h3>
-                  <span className="text-zinc-500 font-mono">@</span>
-                  <span className="text-cyan-400 font-semibold font-mono">{exp.company}</span>
+            <div key={index} className="bento-card rounded-2xl p-5 sm:p-6">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-1">
+                <div className="flex flex-wrap items-baseline gap-x-2">
+                  <h3 className="text-base font-bold text-white">{exp.role}</h3>
+                  <span className="text-sm text-cyan-400 font-medium">{exp.company}</span>
                 </div>
-                <span className="text-xs font-mono text-zinc-400">{exp.period}</span>
+                <span className="text-xs font-mono text-zinc-500">{exp.period}</span>
               </div>
 
-              <span className="text-xs text-zinc-500 block mb-3 font-mono">{exp.location}</span>
+              <p className="text-sm text-zinc-400 mb-3 leading-relaxed">{exp.description}</p>
 
-              <p className="text-sm text-zinc-300 mb-4 leading-relaxed">{exp.description}</p>
-
-              <div className="mb-4">
-                <span className="text-xs font-mono uppercase tracking-wider text-zinc-400 block mb-2">
-                  Key Achievements:
-                </span>
-                <ul className="space-y-1.5 text-xs text-zinc-300">
-                  {exp.achievements.map((item, i) => (
-                    <li key={i} className="flex items-start gap-2">
-                      <span className="text-emerald-400 font-mono">›</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <ul className="space-y-1 text-xs text-zinc-300 mb-3">
+                {exp.achievements.map((item, i) => (
+                  <li key={i} className="flex items-start gap-2">
+                    <span className="text-emerald-400 font-mono">›</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
 
               <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/[0.06]">
                 {exp.technologies.map((t) => (
                   <span
                     key={t}
-                    className="px-2 py-0.5 rounded bg-zinc-900 border border-white/[0.06] text-[11px] font-mono text-zinc-400"
+                    className="px-2 py-0.5 rounded bg-white/[0.03] border border-white/[0.06] text-[11px] font-mono text-zinc-400"
                   >
                     {t}
                   </span>
@@ -202,38 +146,29 @@ export default function CvPage() {
 
       {/* Education */}
       <section className="mb-12">
-        <h2 className="text-sm font-mono uppercase tracking-wider text-purple-400 font-semibold mb-6 flex items-center gap-2">
-          <GraduationCap className="w-4 h-4" />
-          <span>{"// Education & Academics"}</span>
-        </h2>
+        <h2 className="text-lg font-bold text-white mb-5">Education</h2>
 
-        <div className="space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {cvData.education.map((edu, index) => (
-            <div key={index} className="bento-card rounded-2xl p-6">
-              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-1">
-                <h3 className="text-base font-bold text-white">{edu.degree}</h3>
-                <span className="text-xs font-mono text-zinc-400">{edu.period}</span>
-              </div>
-              <span className="text-xs font-mono text-purple-400 block mb-2">{edu.institution}</span>
-              {edu.description && <p className="text-xs text-zinc-300 leading-relaxed">{edu.description}</p>}
+            <div key={index} className="bento-card rounded-2xl p-5">
+              <span className="text-xs font-mono text-zinc-500 block mb-1">{edu.period}</span>
+              <h3 className="text-sm font-bold text-white mb-1">{edu.degree}</h3>
+              <span className="text-xs text-cyan-400 block mb-2">{edu.institution}</span>
+              {edu.description && <p className="text-xs text-zinc-400 leading-relaxed">{edu.description}</p>}
             </div>
           ))}
         </div>
       </section>
 
-      {/* Certifications & Languages Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-        {/* Honors & Certifications */}
+      {/* Honors & Languages */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <section>
-          <h2 className="text-sm font-mono uppercase tracking-wider text-cyan-400 font-semibold mb-4 flex items-center gap-2">
-            <Award className="w-4 h-4" />
-            <span>{"// Honors & Awards"}</span>
-          </h2>
-          <div className="bento-card rounded-2xl p-6 space-y-4">
+          <h2 className="text-lg font-bold text-white mb-4">Honors</h2>
+          <div className="bento-card rounded-2xl p-5 space-y-3.5">
             {cvData.certifications.map((cert, index) => (
               <div key={index} className="border-b border-white/[0.06] last:border-0 pb-3 last:pb-0">
-                <h3 className="text-sm font-bold text-white">{cert.name}</h3>
-                <div className="flex items-center justify-between text-xs font-mono text-zinc-400 mt-1">
+                <h3 className="text-sm font-semibold text-white">{cert.name}</h3>
+                <div className="flex items-center justify-between text-xs font-mono text-zinc-500 mt-0.5">
                   <span>{cert.issuer}</span>
                   <span>{cert.date}</span>
                 </div>
@@ -242,13 +177,9 @@ export default function CvPage() {
           </div>
         </section>
 
-        {/* Languages */}
         <section>
-          <h2 className="text-sm font-mono uppercase tracking-wider text-emerald-400 font-semibold mb-4 flex items-center gap-2">
-            <Globe className="w-4 h-4" />
-            <span>{"// Languages"}</span>
-          </h2>
-          <div className="bento-card rounded-2xl p-6 space-y-3">
+          <h2 className="text-lg font-bold text-white mb-4">Languages</h2>
+          <div className="bento-card rounded-2xl p-5 space-y-3">
             {cvData.languages.map((lang, index) => (
               <div key={index} className="flex items-center justify-between text-sm py-1 border-b border-white/[0.06] last:border-0">
                 <span className="font-medium text-white">{lang.language}</span>
