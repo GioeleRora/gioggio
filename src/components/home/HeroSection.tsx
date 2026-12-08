@@ -130,24 +130,24 @@ export function HeroSection() {
 
           {/* Portrait Card */}
           <div className="lg:col-span-4 relative group">
-            <div className="absolute -inset-1 rounded-[1.65rem] bg-gradient-to-br from-cyan-500/25 via-transparent to-amber-500/30 blur-lg opacity-65 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+            <div className="absolute -inset-1 rounded-[1.65rem] bg-gradient-to-br from-cyan-500/20 via-transparent to-amber-500/25 blur-lg opacity-60 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
-            <div className="relative h-full min-h-[340px] sm:min-h-[380px] lg:min-h-0 rounded-3xl overflow-hidden bg-zinc-950 border border-white/[0.12] group-hover:border-amber-400/35 transition-colors duration-300">
-              <Image
-                src={profileData.avatarUrl || "/gioele.jpg"}
-                alt={`${profileData.name} ${profileData.surname}`}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 340px"
-                className="object-cover object-[center_20%] contrast-[1.04] saturate-[1.03] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-              />
+            <div className="relative h-full hero-surface rounded-3xl p-3 flex flex-col justify-between group-hover:border-amber-400/35 transition-colors duration-300">
+              {/* Square frame matches 640x640 source image with zero cropping/zoom */}
+              <div className="relative aspect-square w-full rounded-2xl overflow-hidden bg-zinc-950 border border-white/[0.08]">
+                <Image
+                  src={profileData.avatarUrl || "/gioele.jpg"}
+                  alt={`${profileData.name} ${profileData.surname}`}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 320px"
+                  className="object-cover object-center contrast-[1.03] saturate-[1.02] transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#08090d]/45 via-transparent to-transparent pointer-events-none" />
+              </div>
 
-              {/* Subtle warm dark vignette to blend light backdrop into dark theme */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#08090d] via-[#08090d]/25 to-[#08090d]/15 pointer-events-none" />
-              <div className="absolute inset-0 ring-1 ring-inset ring-white/[0.08] rounded-3xl pointer-events-none" />
-
-              {/* Bottom caption */}
-              <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+              {/* Caption below image */}
+              <div className="px-2.5 pt-3.5 pb-1.5">
                 <p className="text-sm font-semibold text-white leading-tight">
                   Politecnico di Torino
                 </p>
