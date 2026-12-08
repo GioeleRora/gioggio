@@ -5,7 +5,7 @@ export const profileData: ProfileData = {
   surname: "Rora",
   role: "Computer Engineering Student @ Politecnico di Torino",
   headline:
-    "Computer Engineering student at Politecnico di Torino. Building embedded firmware, Edge-AI nodes, native Android apps, and 3D simulations.",
+    "Computer Engineering at Politecnico di Torino. From bare-metal lunar rover firmware to 3D-printed NFC hardware and Edge-AI, I turn ideas into systems people can actually use.",
   statusBadge: {
     text: "Open to internships & projects",
     available: true,
