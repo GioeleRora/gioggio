@@ -11,14 +11,11 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <article className="bento-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between group">
+    <article className="bento-card relative cursor-pointer rounded-2xl p-5 sm:p-6 flex flex-col justify-between group">
       <div>
         {/* Cover Image */}
         {project.thumbnailUrl && (
-          <Link
-            href={`/progetti/${project.slug}`}
-            className="block relative aspect-[16/9] w-full rounded-xl overflow-hidden mb-5 bg-zinc-950 border border-white/[0.07] group-hover:border-cyan-500/30 transition-colors"
-          >
+          <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden mb-5 bg-zinc-950 border border-white/[0.07] group-hover:border-cyan-500/30 transition-colors">
             <Image
               src={project.thumbnailUrl}
               alt={project.title}
@@ -27,18 +24,21 @@ export function ProjectCard({ project }: ProjectCardProps) {
               className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/60 via-transparent to-transparent opacity-60 group-hover:opacity-20 transition-opacity" />
-          </Link>
+          </div>
         )}
 
-        {/* Title */}
+        {/* Title (stretched link covers the entire card) */}
         <div className="flex items-baseline justify-between gap-3 mb-2.5">
           <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-cyan-400 transition-colors">
-            <Link href={`/progetti/${project.slug}`} className="inline-flex items-center gap-1.5">
+            <Link
+              href={`/progetti/${project.slug}`}
+              className="inline-flex items-center gap-1.5 after:absolute after:inset-0 after:z-0 focus:outline-none"
+            >
               <span>{project.title}</span>
             </Link>
           </h3>
           {project.status && (
-            <span className="text-[11px] font-mono text-amber-400/90 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-md shrink-0">
+            <span className="relative z-10 text-[11px] font-mono text-amber-400/90 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-md shrink-0">
               {project.status}
             </span>
           )}
@@ -64,7 +64,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
       {/* Footer Actions */}
       <div className="pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs font-mono">
-        <div className="flex items-center gap-3.5">
+        <div className="relative z-10 flex items-center gap-3.5">
           {project.liveUrl && (
             <a
               href={project.liveUrl}
@@ -111,13 +111,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
           )}
         </div>
 
-        <Link
-          href={`/progetti/${project.slug}`}
-          className="inline-flex items-center gap-1 text-zinc-200 group-hover:text-cyan-400 font-medium transition-colors"
-        >
+        <span className="inline-flex items-center gap-1 text-zinc-200 group-hover:text-cyan-400 font-medium transition-colors">
           <span>Details</span>
           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-        </Link>
+        </span>
       </div>
     </article>
   );
