@@ -85,47 +85,53 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         </p>
 
         {/* Actions */}
-        <div className="flex flex-wrap items-center gap-3">
-          {project.liveUrl && (
-            <Button href={project.liveUrl} external variant="primary" size="md">
-              <span>{project.liveLabel ?? "Live Demo"}</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Button>
-          )}
-
-          {project.devpostUrl && (
-            <Button href={project.devpostUrl} external variant="outline" size="md">
-              <Sparkles className="w-4 h-4 text-cyan-400" />
-              <span>Devpost</span>
-            </Button>
-          )}
-
-          {project.videoUrl && (
-            <Button href={project.videoUrl} external variant="outline" size="md">
-              <Play className="w-4 h-4 fill-current text-rose-500" />
-              <span>Video Pitch</span>
-            </Button>
-          )}
-
-          {project.repoUrls && project.repoUrls.length > 0 ? (
-            project.repoUrls.map((repo, idx) => (
-              <Button key={idx} href={repo.url} external variant="outline" size="md">
-                <GithubIcon className="w-4 h-4" />
-                <span>{repo.label}</span>
+        {((project.liveUrl && !project.officialSite) ||
+          project.devpostUrl ||
+          project.videoUrl ||
+          (project.repoUrls && project.repoUrls.length > 0) ||
+          project.repoUrl) && (
+          <div className="flex flex-wrap items-center gap-3 mb-6">
+            {project.liveUrl && !project.officialSite && (
+              <Button href={project.liveUrl} external variant="primary" size="md">
+                <span>{project.liveLabel ?? "Live Demo"}</span>
+                <ArrowUpRight className="w-4 h-4" />
               </Button>
-            ))
-          ) : (
-            project.repoUrl && (
-              <Button href={project.repoUrl} external variant="outline" size="md">
-                <GithubIcon className="w-4 h-4" />
-                <span>GitHub</span>
+            )}
+
+            {project.devpostUrl && (
+              <Button href={project.devpostUrl} external variant="outline" size="md">
+                <Sparkles className="w-4 h-4 text-cyan-400" />
+                <span>Devpost</span>
               </Button>
-            )
-          )}
-        </div>
+            )}
+
+            {project.videoUrl && (
+              <Button href={project.videoUrl} external variant="outline" size="md">
+                <Play className="w-4 h-4 fill-current text-rose-500" />
+                <span>Video Pitch</span>
+              </Button>
+            )}
+
+            {project.repoUrls && project.repoUrls.length > 0 ? (
+              project.repoUrls.map((repo, idx) => (
+                <Button key={idx} href={repo.url} external variant="outline" size="md">
+                  <GithubIcon className="w-4 h-4" />
+                  <span>{repo.label}</span>
+                </Button>
+              ))
+            ) : (
+              project.repoUrl && (
+                <Button href={project.repoUrl} external variant="outline" size="md">
+                  <GithubIcon className="w-4 h-4" />
+                  <span>GitHub</span>
+                </Button>
+              )
+            )}
+          </div>
+        )}
 
         {/* Tech tags */}
-        <div className="flex flex-wrap gap-2 mt-6">
+        <div className="flex flex-wrap gap-2">
           {project.tags.map((tag) => (
             <span
               key={tag}

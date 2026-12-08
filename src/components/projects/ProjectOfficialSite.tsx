@@ -35,7 +35,7 @@ export function ProjectOfficialSite({ data }: ProjectOfficialSiteProps) {
 
         <div className="flex flex-wrap items-center gap-3">
           <Button href={data.url} external variant="primary" size="md">
-            <span>{data.label}</span>
+            <span>Official Website</span>
             <ArrowUpRight className="w-4 h-4" />
           </Button>
           {data.download && (
