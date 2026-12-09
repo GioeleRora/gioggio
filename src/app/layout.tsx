@@ -32,6 +32,9 @@ export const metadata: Metadata = {
     "Portfolio",
   ],
   authors: [{ name: "Gioele Rora" }],
+  verification: {
+    google: "VhrxEtP12rhQBIP40rxU_egeXzUf2ToG_BvrPHLZjaA",
+  },
 };
 
 export default function RootLayout({
